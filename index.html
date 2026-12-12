@@ -624,7 +624,7 @@
 
 
 
-      /* Sticky Notes */
+      /* Sticky Notes stickynote */
 
 /* Optional Whiteboard Container */
 .whiteboard-container {
@@ -637,66 +637,44 @@
 }
 
 .stickynote-row {
-    display: flex;
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 equal-width columns */
+    grid-auto-rows: 1fr; /* Forces EVERY note to match the tallest note's height */
+    gap: 24px 20px; /* Row gap and column gap */
     width: 100%;
-    gap: 20px;
-    align-items: flex-start; /* Keeps columns aligned at the top */
-    justify-content: center;
     margin: 0 auto;
 }
 
-/* Fixed trailing comma bug from original CSS */
+/* Makes column wrappers transparent to the grid so notes align across rows */
 .stickynote-column-left,
-.stickynote-column-right,
-.stickynote-column-center {
-    display: flex;
-    flex-direction: column;
-    box-sizing: border-box;
-    row-gap: 24px;
-    flex: 1;
-    align-items: center;
-    justify-content: flex-start;
-    margin: 0 auto;
+.stickynote-column-center,
+.stickynote-column-right {
+    display: contents;
 }
 
-/* Middle column has thin image */
-.stickynote-column-center {
-    flex: 0.3;
-}
-
-/* Image Styling */
-.stickynote-image {
-    width: 82px;
-    height: auto;
-    display: block;
-    flex-shrink: 0;
-    border-radius: 3px;
-}
-
-/* Realistic Sticky Note (No Animation) */
+/* Realistic Sticky Note (Uniform Height & Width, No Animation) */
 .stickynote-note {
     position: relative;
+    height: 100%;
     width: 100%;
-    min-height: 160px;
-    padding: 36px 18px 20px 18px; /* Extra top padding clears the adhesive strip */
+    min-height: 200px;
+    padding: 42px 20px 28px 20px; /* Clears top adhesive strip and bottom curl */
     box-sizing: border-box;
     text-align: left;
     color: #333333;
+    line-height: 1.45;
     
-    /* Matches the warm yellow & darker top adhesive strip in the image */
+    /* Warm yellow & darker top adhesive strip */
     background: linear-gradient(
         180deg,
         #d6cb6d 0%,
-        #d8cd6f 16%,
-        #e5db7d 18%,
+        #d8cd6f 32px,
+        #e5db7d 34px,
         #e4da7b 100%
     );
 
-    /* Slight bottom-left curve to mimic lifted paper */
+    /* Slight bottom-left curve for lifted paper look */
     border-bottom-left-radius: 35px 12px;
-    
-    /* Subtle base shadow */
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.12);
     z-index: 1;
 }
@@ -715,7 +693,7 @@
     z-index: -1;
 }
 
-/* The folded/curled paper flap on the bottom-left */
+/* Folded/curled paper flap on the bottom-left */
 .stickynote-note::after {
     content: "";
     position: absolute;
@@ -735,6 +713,7 @@
     transform: rotate(-3deg);
     transform-origin: bottom left;
 }
+
 
     </style>
   </head>
