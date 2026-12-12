@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="en">
+
   <head>
-        <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-    
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+
     <!-- charset and viewport -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,10 +15,7 @@
     <meta name="author" content="Architecture In Action" />
 
     <meta property="og:url" content="https://archinaction.github.io" />
-    <meta
-      property="org:description"
-      content="Architecture In Action"
-    />
+    <meta property="org:description" content="Architecture In Action" />
     <meta property="og:title" content="Architecture In Action" />
 
     <!-- title  -->
@@ -32,228 +30,250 @@
     <!-- CSS -->
     <link href="./salesrev.css" rel="stylesheet" />
     <style>
-      /* --- Global Typography & Body --- */
-      body {
-        font-family:
-          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
-          Arial, sans-serif;
-        color: #333333;
-        line-height: 1.6;
-        font-size: 16px;
-      }
+    /* --- Global Typography & Body --- */
+    body {
+      font-family:
+        -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+        Arial, sans-serif;
+      color: #333333;
+      line-height: 1.6;
+      font-size: 16px;
+    }
 
-      .container {
-        max-width: 1000px;
-        margin: 0 auto;
-        padding: 0 20px;
-      }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
 
-      /* --- Legacy Intro Box --- */
-      .intro-box {
-        max-width: 1200px;
-        margin: 40px auto;
-        padding: 30px 40px;
-        background: #ffffff;
-        border: 1px solid #e5e7eb;
-        border-radius: 12px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-        text-align: center;
-        border-left: 5px solid #0176d3;
-      }
+    /* --- Legacy Intro Box --- */
+    .intro-box {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 30px 40px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      text-align: center;
+      border-left: 5px solid #0176d3;
+    }
 
-      .intro-box p {
-        margin: 0;
-        font-size: 1.15rem;
-        line-height: 1.8;
-        color: #4b5563;
-        font-weight: 400;
-      }
+    .intro-box p {
+      margin: 0;
+      font-size: 1.15rem;
+      line-height: 1.8;
+      color: #4b5563;
+      font-weight: 400;
+    }
 
-      h1 {
-        font-size: 1.8rem;
-        line-height: 1.1;
-        margin: 0;
-        padding: 20px;
-        font-weight: 400;
-        text-align: center;
-      }
+    h1 {
+      font-size: 1.8rem;
+      line-height: 1.1;
+      margin: 0;
+      padding: 20px;
+      font-weight: 400;
+      text-align: center;
+    }
 
-      /* --- Header & Banner --- */
-      .title-span-gray-light {
-        color: #999;
-      }
-      .title-span-gray-dark {
-        color: #777;
-      }
-      .bannersection-transparent {
-        background: none;
-      }
-      .bg-aliceblue {
-        background-color: aliceblue;
-      }
-      .banner-text-content {
-        text-transform: none;
-        color: #0066cc;
-    
-      }
-      .banner-img-fluid {
-        width: 100%;
-        height: auto;
-        display: block;
-        margin: 0 auto;
-      }
+    /* --- Header & Banner --- */
+    .title-span-gray-light {
+      color: #999;
+    }
 
-      /* --- Section Headings --- */
-      .section-heading-blue {
-        text-align: center;
-        font-size: 1.8rem;
-        font-weight: 600;
-        margin-bottom: 15px;
-        color: #166082;
-      }
-      .section-heading-dark {
-        text-align: center;
-        font-size: 1.8rem;
-        font-weight: 600;
-        margin-bottom: 15px;
-        color: #0F4761;
-      }
-      .section-heading-dark-sm {
-        text-align: center;
-        font-size: 1.8rem;
-        font-weight: 600;
-        margin-bottom: 15px;
-        color: #0f172a;
-      }
-      .section-heading-blue-mt {
-        text-align: center;
-        font-size: 1.8rem;
-        font-weight: 600;
-        margin-top: 15px;
-        color: #166082;
-      }
+    .title-span-gray-dark {
+      color: #777;
+    }
 
-      /* --- Connect With Me Table --- */
-      .contact-container {
-        padding: 20px 0;
-        width: 100%;
-      }
-      .contact-table {
-        width: 100%;
-        table-layout: fixed;
-        border-collapse: collapse;
-        max-width: 800px;
-        margin: 0 auto;
-      }
-      .contact-td {
-        text-align: center;
-        width: 50%;
-        padding: 15px 10px;
-        vertical-align: top;
-      }
-      .contact-td-bottom {
-        text-align: center;
-        width: 50%;
-        padding: 25px 10px 15px 10px;
-        vertical-align: top;
-      }
-      .contact-label {
-        display: block;
-        margin-bottom: 5px;
-        color: #1a1a1a;
-      }
-      .contact-link {
-        word-break: break-all;
-        color: #0066cc;
-        text-decoration: none;
-      }
+    .bannersection-transparent {
+      background: none;
+    }
 
-      /* --- Articles & Frameworks --- */
-      .articles-wrapper {
-        max-width: 900px;
-        margin: 20px auto;
-        padding: 0 20px;
-      }
-      .articles-list {
-        display: flex;
-        flex-direction: column;
-        gap: 24px;
-      }
+    .bg-aliceblue {
+      background-color: aliceblue;
+    }
 
-      .article-card {
-        border-left: 4px solid;
-        padding-left: 16px;
-        margin-bottom: 8px;
-      }
-      .border-blue {
-        border-color: #0066cc;
-      }
-      .border-purple {
-        border-color: #8b5cf6;
-      }
-      .border-green {
-        border-color: #16a34a;
-      }
+    .banner-text-content {
+      text-transform: none;
+      color: #0066cc;
 
-      .article-category {
-        display: inline-block;
-        font-size: 0.75rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        margin-bottom: 4px;
-      }
-      .text-blue {
-        color: #0066cc;
-      }
-      .text-purple {
-        color: #8b5cf6;
-      }
-      .text-green {
-        color: #16a34a;
-      }
+    }
 
-      .article-desc {
-        margin: 0 0 8px 0;
-        font-size: 1rem;
-        color: #475569;
-        line-height: 1.5;
-      }
-      .article-link {
-        display: inline-flex;
-        align-items: center;
-        color: #0f172a;
-        font-weight: 600;
-        text-decoration: underline;
-        font-size: 1.05rem;
-      }
+    .banner-img-fluid {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
 
-      /* --- Curated Articles --- */
-      .curated-placeholder {
-        text-align: center;
-        color: #64748b;
-        font-size: 1.1rem;
-        font-style: italic;
-        margin-top: 30px;
-      }
+    /* --- Section Headings --- */
+    .section-heading-blue {
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: #166082;
+    }
 
-      /* --- Transition Elements --- */
-      .transition-hr {
-        border: 0;
-        border-top: 1px solid #e0e0e0;
-        margin: 30px 0 15px 0;
-      }
-      .transition-text {
-        text-align: center;
-        font-style: italic;
-        color: #555;
-        max-width: 650px;
-        margin: 0 auto 40px auto;
-        font-size: 0.95rem;
-      }
+    .section-heading-dark {
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: #0F4761;
+    }
 
-      /* --- Typical Uphill Challenges (Sticky Notes) --- */
-      /*
+    .section-heading-dark-sm {
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: #0f172a;
+    }
+
+    .section-heading-blue-mt {
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-top: 15px;
+      color: #166082;
+    }
+
+    /* --- Connect With Me Table --- */
+    .contact-container {
+      padding: 20px 0;
+      width: 100%;
+    }
+
+    .contact-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .contact-td {
+      text-align: center;
+      width: 50%;
+      padding: 15px 10px;
+      vertical-align: top;
+    }
+
+    .contact-td-bottom {
+      text-align: center;
+      width: 50%;
+      padding: 25px 10px 15px 10px;
+      vertical-align: top;
+    }
+
+    .contact-label {
+      display: block;
+      margin-bottom: 5px;
+      color: #1a1a1a;
+    }
+
+    .contact-link {
+      word-break: break-all;
+      color: #0066cc;
+      text-decoration: none;
+    }
+
+    /* --- Articles & Frameworks --- */
+    .articles-wrapper {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 0 20px;
+    }
+
+    .articles-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .article-card {
+      border-left: 4px solid;
+      padding-left: 16px;
+      margin-bottom: 8px;
+    }
+
+    .border-blue {
+      border-color: #0066cc;
+    }
+
+    .border-purple {
+      border-color: #8b5cf6;
+    }
+
+    .border-green {
+      border-color: #16a34a;
+    }
+
+    .article-category {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .text-blue {
+      color: #0066cc;
+    }
+
+    .text-purple {
+      color: #8b5cf6;
+    }
+
+    .text-green {
+      color: #16a34a;
+    }
+
+    .article-desc {
+      margin: 0 0 8px 0;
+      font-size: 1rem;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .article-link {
+      display: inline-flex;
+      align-items: center;
+      color: #0f172a;
+      font-weight: 600;
+      text-decoration: underline;
+      font-size: 1.05rem;
+    }
+
+    /* --- Curated Articles --- */
+    .curated-placeholder {
+      text-align: center;
+      color: #64748b;
+      font-size: 1.1rem;
+      font-style: italic;
+      margin-top: 30px;
+    }
+
+    /* --- Transition Elements --- */
+    .transition-hr {
+      border: 0;
+      border-top: 1px solid #e0e0e0;
+      margin: 30px 0 15px 0;
+    }
+
+    .transition-text {
+      text-align: center;
+      font-style: italic;
+      color: #555;
+      max-width: 650px;
+      margin: 0 auto 40px auto;
+      font-size: 0.95rem;
+    }
+
+    /* --- Typical Uphill Challenges (Sticky Notes) --- */
+    /*
       .bg-yellow {
         background-color: #feff9c;
       }
@@ -268,71 +288,77 @@
       }
       */
     .bg-yellow,
-.bg-pink,
-.bg-cyan,
-.bg-gold {
-  background-color: #FFFFFF;
-}
+    .bg-pink,
+    .bg-cyan,
+    .bg-gold {
+      background-color: #FFFFFF;
+    }
 
-      .text-dark {
-        color: #333333;
-      }
-      .text-muted-dark {
-        color: #444444;
-      }
-      .mt-10 {
-        margin-top: 10px;
-      }
-      .mt-20 {
-        margin-top: 20px;
-      }
-      /* --- Academic Articles Section --- */
-      .academic-card {
-        padding: 16px 0;
-        border-bottom: 1px solid #eaeaea;
-        margin-bottom: 8px;
-      }
+    .text-dark {
+      color: #333333;
+    }
 
-      /* Removes the border from the very last item so it doesn't look unfinished */
-      .academic-card:last-child {
-        border-bottom: none;
-      }
+    .text-muted-dark {
+      color: #444444;
+    }
 
-      .academic-category {
-        display: block;
-        font-size: 0.8rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: #666666; /* Neutral dark gray */
-        color: #0066cc;
-        margin-bottom: 6px;
-      }
+    .mt-10 {
+      margin-top: 10px;
+    }
 
-      .academic-desc {
-        margin: 0 0 10px 0;
-        font-size: 1.05rem;
-        color: #333333;
-        line-height: 1.6;
-      }
+    .mt-20 {
+      margin-top: 20px;
+    }
 
-      .academic-link {
-        display: inline-flex;
-        align-items: center;
-        color: #1a1a1a;
-        font-weight: 600;
-        text-decoration: underline;
-        text-decoration-color: #cccccc;
-        text-underline-offset: 4px;
-        font-size: 1rem;
-        transition: text-decoration-color 0.2s ease;
-      }
+    /* --- Academic Articles Section --- */
+    .academic-card {
+      padding: 16px 0;
+      border-bottom: 1px solid #eaeaea;
+      margin-bottom: 8px;
+    }
 
-      .academic-link:hover {
-        text-decoration-color: #1a1a1a;
-      }
-      /* --- The Trifecta Section --- */
-      /* --- 
+    /* Removes the border from the very last item so it doesn't look unfinished */
+    .academic-card:last-child {
+      border-bottom: none;
+    }
+
+    .academic-category {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #666666;
+      /* Neutral dark gray */
+      color: #0066cc;
+      margin-bottom: 6px;
+    }
+
+    .academic-desc {
+      margin: 0 0 10px 0;
+      font-size: 1.05rem;
+      color: #333333;
+      line-height: 1.6;
+    }
+
+    .academic-link {
+      display: inline-flex;
+      align-items: center;
+      color: #1a1a1a;
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: #cccccc;
+      text-underline-offset: 4px;
+      font-size: 1rem;
+      transition: text-decoration-color 0.2s ease;
+    }
+
+    .academic-link:hover {
+      text-decoration-color: #1a1a1a;
+    }
+
+    /* --- The Trifecta Section --- */
+    /* --- 
       .trifecta-wrapper {
         max-width: 1050px;
         margin: 20px auto;
@@ -408,8 +434,8 @@
         line-height: 1.5;
       }
        --- */
-      /* --- Unifying the Revenue Ecosystem Section --- */
-      /* --- 
+    /* --- Unifying the Revenue Ecosystem Section --- */
+    /* --- 
       .unifying-wrapper {
         max-width: 1200px;
         margin: 20px auto;
@@ -454,8 +480,8 @@
       }
        --- */
 
-   /* --- BIG PLOT --- */
-      
+    /* --- BIG PLOT --- */
+
 
 
 
@@ -584,157 +610,170 @@
 
 
 
- 
-      /* --- Footer --- */
-      .site-footer {
-        padding: 35px 20px;
-        border-top: 1px solid #f1f5f9;
-        text-align: center;
-      }
-      .footer-text {
-        margin: 0;
-        font-size: 0.85rem;
-        color: #64748b;
-        line-height: 1.6;
-      }
-      .footer-link {
-        color: #0066cc;
-        text-decoration: underline;
-      }
-      .highlight-half {
-        background-image: linear-gradient(to right, #fef08a, #fde047);
-        background-repeat: no-repeat;
-        background-size: 100% 40%; /* Keeps the highlight on the bottom half */
-        background-position: 0 88%; /* Aligns it perfectly under the text */
-        display: inline-block;
-        padding: 0 4px; /* Gives just a tiny bit of breathing room on the edges */
-      }
-      .category-header-wrapper {
-        display: flex;
-        align-items: center; /* Vertically centers the text and badge */
-        gap: 10px; /* Space between the title and the badge */
-        margin-bottom: 8px; /* Optional spacing under the header row */
-      }
 
-      .badge-featured {
-        background-color: #fef08a;
-        color: #854d0e;
-        font-size: 0.75rem;
-        font-weight: 700;
-        padding: 3px 8px;
-        border-radius: 12px;
-        letter-spacing: 0.5px;
-        white-space: nowrap; /* Ensures the badge text never wraps */
-      }
+    /* --- Footer --- */
+    .site-footer {
+      padding: 35px 20px;
+      border-top: 1px solid #f1f5f9;
+      text-align: center;
+    }
 
+    .footer-text {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #64748b;
+      line-height: 1.6;
+    }
 
+    .footer-link {
+      color: #0066cc;
+      text-decoration: underline;
+    }
 
+    .highlight-half {
+      background-image: linear-gradient(to right, #fef08a, #fde047);
+      background-repeat: no-repeat;
+      background-size: 100% 40%;
+      /* Keeps the highlight on the bottom half */
+      background-position: 0 88%;
+      /* Aligns it perfectly under the text */
+      display: inline-block;
+      padding: 0 4px;
+      /* Gives just a tiny bit of breathing room on the edges */
+    }
 
+    .category-header-wrapper {
+      display: flex;
+      align-items: center;
+      /* Vertically centers the text and badge */
+      gap: 10px;
+      /* Space between the title and the badge */
+      margin-bottom: 8px;
+      /* Optional spacing under the header row */
+    }
 
-      /* Sticky Notes stickynote */
-
-/* Optional Whiteboard Container */
-.whiteboard-container {
-    background-color: #f8f9fa;
-    background-image: radial-gradient(#e0e0e0 1px, transparent 1px);
-    background-size: 20px 20px;
-    padding: 40px 20px;
-    border: 8px solid #d1d5db;
-    border-radius: 8px;
-}
-
-.stickynote-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr); /* 3 equal-width columns */
-    grid-auto-rows: 1fr; /* Forces EVERY note to match the tallest note's height */
-    gap: 24px 20px; /* Row gap and column gap */
-    width: 100%;
-    margin: 0 auto;
-}
-
-/* Makes column wrappers transparent to the grid so notes align across rows */
-.stickynote-column-left,
-.stickynote-column-center,
-.stickynote-column-right {
-    display: contents;
-}
-
-/* Realistic Sticky Note (Uniform Height & Width, No Animation) */
-.stickynote-note {
-    position: relative;
-    height: 100%;
-    width: 100%;
-    min-height: 200px;
-    padding: 42px 20px 28px 20px; /* Clears top adhesive strip and bottom curl */
-    box-sizing: border-box;
-    text-align: left;
-    font-family: 'Kalam', 'Patrick Hand', sans-serif;
-    font-size: 17px;       /* Slightly larger so handwritten strokes stay clear */
-    font-weight: 400;
-    line-height: 1.4;      /* Prevents tall letters from colliding across lines */
-    letter-spacing: 0.2px; /* Adds breathing room between characters */
-    color: #222222;        /* Dark marker ink contrast on yellow */
-
-  
-    
-    /* Warm yellow & darker top adhesive strip */
-    background: linear-gradient(
-        180deg,
-        #d6cb6d 0%,
-        #d8cd6f 32px,
-        #e5db7d 34px,
-        #e4da7b 100%
-    );
-
-    /* Slight bottom-left curve for lifted paper look */
-    border-bottom-left-radius: 35px 12px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.12);
-    z-index: 1;
-}
-
-/* Optional: Make bold lead-in titles look like thicker marker */
-.stickynote-note strong,
-.stickynote-note b {
-    font-weight: 700;
-    color: #111111;
-}
-      
-/* Deep cast shadow under the lifted bottom-left corner */
-.stickynote-note::before {
-    content: "";
-    position: absolute;
-    bottom: 8px;
-    left: 6px;
-    width: 55%;
-    height: 20px;
-    background: rgba(0, 0, 0, 0.28);
-    transform: rotate(-4deg);
-    filter: blur(5px);
-    z-index: -1;
-}
-
-/* Folded/curled paper flap on the bottom-left */
-.stickynote-note::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 45px;
-    height: 22px;
-    background: linear-gradient(
-        155deg,
-        #f2ea9b 0%,
-        #dfd474 55%,
-        #bfb456 100%
-    );
-    border-top-right-radius: 12px 8px;
-    border-bottom-left-radius: 35px 12px;
-    box-shadow: 2px -2px 4px rgba(0, 0, 0, 0.12);
-    transform: rotate(-3deg);
-    transform-origin: bottom left;
-}
+    .badge-featured {
+      background-color: #fef08a;
+      color: #854d0e;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 12px;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      /* Ensures the badge text never wraps */
+    }
 
 
+
+
+
+    /* Sticky Notes stickynote */
+
+    /* Optional Whiteboard Container */
+    .whiteboard-container {
+      background-color: #f8f9fa;
+      background-image: radial-gradient(#e0e0e0 1px, transparent 1px);
+      background-size: 20px 20px;
+      padding: 40px 20px;
+      border: 8px solid #d1d5db;
+      border-radius: 8px;
+    }
+
+    .stickynote-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      /* 3 equal-width columns */
+      grid-auto-rows: 1fr;
+      /* Forces EVERY note to match the tallest note's height */
+      gap: 24px 20px;
+      /* Row gap and column gap */
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Makes column wrappers transparent to the grid so notes align across rows */
+    .stickynote-column-left,
+    .stickynote-column-center,
+    .stickynote-column-right {
+      display: contents;
+    }
+
+    /* Realistic Sticky Note (Uniform Height & Width, No Animation) */
+    .stickynote-note {
+      position: relative;
+      height: 100%;
+      width: 100%;
+      min-height: 200px;
+      padding: 42px 20px 28px 20px;
+      /* Clears top adhesive strip and bottom curl */
+      box-sizing: border-box;
+      text-align: left;
+      font-family: 'Kalam', 'Patrick Hand', sans-serif;
+      font-size: 17px;
+      /* Slightly larger so handwritten strokes stay clear */
+      font-weight: 400;
+      line-height: 1.4;
+      /* Prevents tall letters from colliding across lines */
+      letter-spacing: 0.2px;
+      /* Adds breathing room between characters */
+      color: #222222;
+      /* Dark marker ink contrast on yellow */
+
+
+
+      /* Warm yellow & darker top adhesive strip */
+      background: linear-gradient(180deg,
+          #d6cb6d 0%,
+          #d8cd6f 32px,
+          #e5db7d 34px,
+          #e4da7b 100%);
+
+      /* Slight bottom-left curve for lifted paper look */
+      border-bottom-left-radius: 35px 12px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.12);
+      z-index: 1;
+    }
+
+    /* Optional: Make bold lead-in titles look like thicker marker */
+    .stickynote-note strong,
+    .stickynote-note b {
+      font-weight: 700;
+      color: #111111;
+    }
+
+    /* Deep cast shadow under the lifted bottom-left corner */
+    .stickynote-note::before {
+      content: "";
+      position: absolute;
+      bottom: 8px;
+      left: 6px;
+      width: 55%;
+      height: 20px;
+      background: rgba(0, 0, 0, 0.28);
+      transform: rotate(-4deg);
+      filter: blur(5px);
+      z-index: -1;
+    }
+
+    /* Folded/curled paper flap on the bottom-left */
+    .stickynote-note::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 45px;
+      height: 22px;
+      background: linear-gradient(155deg,
+          #f2ea9b 0%,
+          #dfd474 55%,
+          #bfb456 100%);
+      border-top-right-radius: 12px 8px;
+      border-bottom-left-radius: 35px 12px;
+      box-shadow: 2px -2px 4px rgba(0, 0, 0, 0.12);
+      transform: rotate(-3deg);
+      transform-origin: bottom left;
+    }
     </style>
   </head>
 
@@ -752,9 +791,9 @@
           
           <span class="title-span1 title-span-gray-light">Sales Rev Cloud</span>
           -->
-           <span class="title-span3 title-span-gray-dark">
+          <span class="title-span3 title-span-gray-dark">
             Enterprise Architect (TOGAF® | SAP | Salesforce) — Governing Lead-to-Ledger, Supply Chain & Agentforce AI Transformations.
-           </span>
+          </span>
         </p>
       </div>
 
@@ -763,10 +802,10 @@
           <li class="nav-item">
             <a class="nav-link" href="#articles">Articles</a>
           </li>
-                    <li class="nav-item">
+          <li class="nav-item">
             <a class="nav-link" href="#problem">Problem</a>
           </li>
-                              <li class="nav-item">
+          <li class="nav-item">
             <a class="nav-link" href="#solution">Solution</a>
           </li>
           <li class="nav-item">
@@ -789,11 +828,7 @@
         </div>
 
         <div class="banner-image">
-          <img
-            alt=""
-            src="./salesrev_files/img/certs.png"
-            class="banner-img-fluid"
-          />
+          <img alt="" src="./salesrev_files/img/certs.png" class="banner-img-fluid" />
           <!--
           <br>
                     <p class="tagline banner-text-content">
@@ -817,7 +852,7 @@
         <br /><br />
       </p>
 -->
-      <!-- Connect With Me Section -->
+    <!-- Connect With Me Section -->
     <!--
       <div class="contact-container">
         <table class="contact-table">
@@ -875,24 +910,18 @@
 
         <div class="articles-list">
 
-                  <!-- Item 3 -->
+          <!-- Item 3 -->
           <div class="academic-card">
             <span class="academic-category">
-              Enterprise Architecture (Lessons Learned)</span
-            >
+              Enterprise Architecture (Lessons Learned)</span>
             <p class="academic-desc">
               Principles that stand the test of changing technologies.
             </p>
-            <a
-              href="https://www.linkedin.com/posts/rgandavarapu_hi-everyone-im-excited-to-share-my-latest-ugcPost-7353901882781696000-zeem/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="academic-link"
-            >
+            <a href="https://www.linkedin.com/posts/rgandavarapu_hi-everyone-im-excited-to-share-my-latest-ugcPost-7353901882781696000-zeem/" target="_blank" rel="noopener noreferrer" class="academic-link">
               Seven Hard Truths In Enterprise Architecture
             </a>
           </div>
-          
+
           <!-- Item 1 -->
           <div class="academic-card">
             <div class="category-header-wrapper">
@@ -906,12 +935,7 @@
             <p class="academic-desc">
               Revenue Lifecycle Management Core, Guided Implementation
             </p>
-            <a
-              href="rlm-framework-core/index.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="academic-link"
-            >
+            <a href="rlm-framework-core/index.html" target="_blank" rel="noopener noreferrer" class="academic-link">
               RLM Guided for Rapid and Successful Implementation
             </a>
           </div>
@@ -924,17 +948,12 @@
             <p class="academic-desc">
               How agentic AI is reshaping revenue and enterprise architecture.
             </p>
-            <a
-              href="rlm-framework-core/agentic-ext/agentic-ext.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="academic-link"
-            >
+            <a href="rlm-framework-core/agentic-ext/agentic-ext.html" target="_blank" rel="noopener noreferrer" class="academic-link">
               Agent First RLM Framework Extension to the Above Core
             </a>
           </div>
 
-  
+
 
           <!-- Item 4 -->
           <div class="academic-card">
@@ -944,12 +963,7 @@
             <p class="academic-desc">
               Strategies that connect business vision with execution.
             </p>
-            <a
-              href="https://www.linkedin.com/posts/rgandavarapu_revenuecloud-playbook-quotetocash-ugcPost-7353077126805213184-NTPI/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="academic-link"
-            >
+            <a href="https://www.linkedin.com/posts/rgandavarapu_revenuecloud-playbook-quotetocash-ugcPost-7353077126805213184-NTPI/" target="_blank" rel="noopener noreferrer" class="academic-link">
               Revenue Cloud Playbook For Scale
             </a>
           </div>
@@ -958,7 +972,7 @@
     </section>
 
     <!-- Curated Articles -->
-     <!-- 
+    <!-- 
     <section class="contentsection" id="curated">
       <div class="articles-wrapper">
         <h3 class="section-heading-dark-sm">Curated Articles by Others</h3>
@@ -970,80 +984,72 @@
     </section>
 -->
 
-<hr class="transition-hr" id="observed" />
-    
+    <hr class="transition-hr" id="observed" />
+
     <!-- Typical Problems On Sticky Notes -->
-        <p class="ea-eyebrow">The Problem: With Enterprise Architecture</p>
-    
-  <section id="problem">
-  <h3 class="section-heading-dark">
-    Uphill Challenges in Customer Process
-  </h3>
-    
-  <div class="whiteboard-container">
-    <div class="stickynote-row">
-      
-    <div class="stickynote-column-left">
+    <p class="ea-eyebrow">The Problem: With Enterprise Architecture</p>
 
-      <div class="stickynote-note">
-      <strong>Financial Integrity:</strong> Unchecked
-      <strong>total cost of ownership (TCO)</strong> and mounting technical debt
-      that steadily erode enterprise margins and innovation budgets.
+    <section id="problem">
+      <h3 class="section-heading-dark">
+        Uphill Challenges in Customer Process
+      </h3>
+
+      <div class="whiteboard-container">
+        <div class="stickynote-row">
+          <div class="stickynote-column-left">
+            <div class="stickynote-note">
+              <strong>Financial Integrity:</strong> Unchecked
+              <strong>total cost of ownership (TCO)</strong> and mounting technical debt
+              that steadily erode enterprise margins and innovation budgets.
+            </div>
+          </div>
+          <div class="stickynote-column-center">
+            <div class="stickynote-note">
+              <strong>Operational Friction:</strong> Fragmented end-to-end workflows
+              complicated by competing <strong>policy mandates</strong>, departmental
+              silos, and compliance hurdles.
+            </div>
+          </div>
+          <div class="stickynote-column-right">
+            <div class="stickynote-note">
+              <strong>Architectural Rigidity:</strong> Tightly coupled legacy platforms
+              that lack the modularity to absorb
+              <strong>mergers, acquisitions, or new program launches</strong>.
+            </div>
+          </div>
       </div>
-      
     </div>
-      
-    
-    <div class="stickynote-column-center">
-       <div class="stickynote-note">
-      <strong>Operational Friction:</strong> Fragmented end-to-end workflows
-      complicated by competing <strong>policy mandates</strong>, departmental
-      silos, and compliance hurdles.
-         </div>
-    </div>
-    
-    <div class="stickynote-column-right">
-      <div class="stickynote-note">
-      <strong>Architectural Rigidity:</strong> Tightly coupled legacy platforms
-      that lack the modularity to absorb
-      <strong>mergers, acquisitions, or new program launches</strong>.
-         </div>
-    </div>
-  <br>
+          <br>
 
-    <div class="whiteboard-container">
-    <div class="stickynote-row">
-      
-    <div class="stickynote-column-left">
-      
-    <div class="stickynote-note">
-      <strong>Fiscal Risk:</strong> Downstream billing, grant, or revenue
-      recognition anomalies that threaten <strong>audit readiness</strong> and
-      regulatory compliance.
-    </div>
-       </div>
+          <div class="whiteboard-container">
+            <div class="stickynote-row">
+              <div class="stickynote-column-left">
+                <div class="stickynote-note">
+                  <strong>Fiscal Risk:</strong> Downstream billing, grant, or revenue
+                  recognition anomalies that threaten <strong>audit readiness</strong> and
+                  regulatory compliance.
+                </div>
+              </div>
+              <div class="stickynote-column-center">
+                <div class="stickynote-note">
+                  <strong>Strategic Governance:</strong> The constant tension between
+                  accelerating <strong>delivery velocity</strong> and enforcing strict
+                  security, privacy, and statutory guardrails.
+                </div>
+              </div>
+              <div class="stickynote-column-right">
+                <div class="stickynote-note">
+                  <strong>Transformation Lag:</strong> Execution drag and organizational
+                  friction when translating <strong>executive strategy</strong> into
+                  day-to-day platform delivery.
+                </div>
+              </div>
 
-       <div class="stickynote-column-center">
-    <div class="stickynote-note">
-      <strong>Strategic Governance:</strong> The constant tension between
-      accelerating <strong>delivery velocity</strong> and enforcing strict
-      security, privacy, and statutory guardrails.
-    </div>
-      </div>
+            </div>
+          </div>
 
-      <div class="stickynote-column-right">
-    <div class="stickynote-note">
-      <strong>Transformation Lag:</strong> Execution drag and organizational
-      friction when translating <strong>executive strategy</strong> into
-      day-to-day platform delivery.
-    </div>
-      </div>
 
-      </div>
-      </div>
-
-      
-      <!--
+          <!--
     <div class="stickynote-note bg-cyan text-muted-dark">
       <strong>Data Integrity:</strong> Disconnected master records and
       <strong>data genealogy</strong> gaps that prevent a single source of
@@ -1051,11 +1057,10 @@
     </div>
 
       -->
-  </div>
 
-</section>
+    </section>
 
-     <!-- 
+    <!-- 
     <section class="contentsection" id="uphill">
       <h3 class="section-heading-dark-sm">
         Typical Uphill Challenges in Customer Process
@@ -1114,85 +1119,85 @@
     <br>
     <hr class="transition-hr" id="observed" />
 
-     <div class="ea-container" id="solution">
-    <!-- STEP 1: THE UNIVERSAL DILEMMA -->
-    <section class="ea-dilemma">
-      <p class="ea-eyebrow">The Solution: BIG PLOT Operating Model</p>
-      <h3 class="section-heading-dark">The Core Enterprise Architecture Dilemma</h3>
-      <p>
-        Every large transformation pulls an organization in competing directions. Program leaders push for
-        <strong>speed and new capabilities</strong>, operations teams demand <strong>stability and security</strong>,
-        and finance demands <strong>lower costs and zero technical debt</strong>. When teams optimize for their
-        own corner in isolation, projects stall, budgets bloat, and data silos multiply.
-      </p>
-    </section>
-
-    <!-- STEP 2: THE BIG PLOT FRAMEWORK -->
-    <section class="ea-framework">
-      <div class="ea-framework-header">
-        <h3>The BIG PLOT Operating Framework</h3>
-        <p>Six interconnected pillars that align strategy, delivery, and lifecycle sustainability:</p>
-      </div>
-
-      <!-- Top Cross-Cutting Governance Band -->
-      <div class="ea-band">
-        <span class="ea-band-title">G — Governance (Cross-Cutting)</span>
-        <span class="ea-band-text">
-          Security-by-design, Paved Roads (reference architectures), compliance guardrails, Architecture Decision Records (ADRs), and exception arbitration across all pillars.
-        </span>
-      </div>
-
-      <!-- Four Core Vertical Pillars -->
-      <div class="ea-pillars-grid">
-        <div class="ea-pillar-card">
-          <h4>B — Business Alignment</h4>
-          <p>
-            Executive strategy translation, policy mandate mapping, capability modeling, value-stream &amp; customer/citizen journey design, solution architecture, M&amp;A / inter-agency alignment.
-          </p>
-        </div>
-
-        <div class="ea-pillar-card">
-          <h4>I — Integration</h4>
-          <p>
-            API standards, canonical data models, data governance, cross-department and inter-agency interoperability, eliminating point-to-point silos.
-          </p>
-        </div>
-
-        <div class="ea-pillar-card">
-          <h4>P — Pipeline</h4>
-          <p>
-            Future horizon planning, investment prioritization, new project budgeting &amp; TCO sizing, vendor selection &amp; build-vs.-buy, in-flight guidance, platform reuse.
-          </p>
-        </div>
-
-        <div class="ea-pillar-card">
-          <h4>LO — Lights On</h4>
-          <p>
-            Engineering design, production uptime, runtime security, disaster recovery, vulnerability patching, capacity scaling, SLA resilience.
-          </p>
-        </div>
-      </div>
-
-      <!-- Bottom Cross-Cutting Technical Debt Band -->
-      <div class="ea-band">
-        <span class="ea-band-title">T — Technical Debt (Cross-Cutting)</span>
-        <span class="ea-band-text">
-          Legacy decommissioning, application rationalization, license consolidation, refactoring roadmaps, and Run-vs.-Grow budget rebalancing.
-        </span>
-      </div>
-
-      <!-- STEP 3: THE MANTRA PUNCHLINE -->
-      <blockquote class="ea-mantra">
-        <p class="ea-mantra-quote">
-          "Conflicts across the BIG PLOT are natural. Enterprise Architecture does not stop the work—it does the arbitrage among them."
+    <div class="ea-container" id="solution">
+      <!-- STEP 1: THE UNIVERSAL DILEMMA -->
+      <section class="ea-dilemma">
+        <p class="ea-eyebrow">The Solution: BIG PLOT Operating Model</p>
+        <h3 class="section-heading-dark">The Core Enterprise Architecture Dilemma</h3>
+        <p>
+          Every large transformation pulls an organization in competing directions. Program leaders push for
+          <strong>speed and new capabilities</strong>, operations teams demand <strong>stability and security</strong>,
+          and finance demands <strong>lower costs and zero technical debt</strong>. When teams optimize for their
+          own corner in isolation, projects stall, budgets bloat, and data silos multiply.
         </p>
-        <p class="ea-mantra-sub">
-          Whether balancing Sales velocity against ASC 606 compliance in global Quote-to-Cash, or balancing rapid policy delivery against statutory privacy in state Health and Human Services, Enterprise Architecture surfaces the exact trade-offs so leadership can move forward with confidence.
-        </p>
-      </blockquote>
-    </section>
+      </section>
 
-  </div>
+      <!-- STEP 2: THE BIG PLOT FRAMEWORK -->
+      <section class="ea-framework">
+        <div class="ea-framework-header">
+          <h3>The BIG PLOT Operating Framework</h3>
+          <p>Six interconnected pillars that align strategy, delivery, and lifecycle sustainability:</p>
+        </div>
+
+        <!-- Top Cross-Cutting Governance Band -->
+        <div class="ea-band">
+          <span class="ea-band-title">G — Governance (Cross-Cutting)</span>
+          <span class="ea-band-text">
+            Security-by-design, Paved Roads (reference architectures), compliance guardrails, Architecture Decision Records (ADRs), and exception arbitration across all pillars.
+          </span>
+        </div>
+
+        <!-- Four Core Vertical Pillars -->
+        <div class="ea-pillars-grid">
+          <div class="ea-pillar-card">
+            <h4>B — Business Alignment</h4>
+            <p>
+              Executive strategy translation, policy mandate mapping, capability modeling, value-stream &amp; customer/citizen journey design, solution architecture, M&amp;A / inter-agency alignment.
+            </p>
+          </div>
+
+          <div class="ea-pillar-card">
+            <h4>I — Integration</h4>
+            <p>
+              API standards, canonical data models, data governance, cross-department and inter-agency interoperability, eliminating point-to-point silos.
+            </p>
+          </div>
+
+          <div class="ea-pillar-card">
+            <h4>P — Pipeline</h4>
+            <p>
+              Future horizon planning, investment prioritization, new project budgeting &amp; TCO sizing, vendor selection &amp; build-vs.-buy, in-flight guidance, platform reuse.
+            </p>
+          </div>
+
+          <div class="ea-pillar-card">
+            <h4>LO — Lights On</h4>
+            <p>
+              Engineering design, production uptime, runtime security, disaster recovery, vulnerability patching, capacity scaling, SLA resilience.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bottom Cross-Cutting Technical Debt Band -->
+        <div class="ea-band">
+          <span class="ea-band-title">T — Technical Debt (Cross-Cutting)</span>
+          <span class="ea-band-text">
+            Legacy decommissioning, application rationalization, license consolidation, refactoring roadmaps, and Run-vs.-Grow budget rebalancing.
+          </span>
+        </div>
+
+        <!-- STEP 3: THE MANTRA PUNCHLINE -->
+        <blockquote class="ea-mantra">
+          <p class="ea-mantra-quote">
+            "Conflicts across the BIG PLOT are natural. Enterprise Architecture does not stop the work—it does the arbitrage among them."
+          </p>
+          <p class="ea-mantra-sub">
+            Whether balancing Sales velocity against ASC 606 compliance in global Quote-to-Cash, or balancing rapid policy delivery against statutory privacy in state Health and Human Services, Enterprise Architecture surfaces the exact trade-offs so leadership can move forward with confidence.
+          </p>
+        </blockquote>
+      </section>
+
+    </div>
 
 
 
@@ -1214,8 +1219,8 @@
 
           <div class="trifecta-grid">
     -->
-            <!-- Phase 1 Card -->
-      <!-- 
+    <!-- Phase 1 Card -->
+    <!-- 
             <div class="trifecta-card">
               <span class="trifecta-badge badge-w1">World 1</span>
               <h4 class="trifecta-title">
@@ -1229,7 +1234,7 @@
             </div>
     -->
 
-            <!-- Phase 2 Card -->
+    <!-- Phase 2 Card -->
     <!-- 
             <div class="trifecta-card">
               <span class="trifecta-badge badge-w2">World 2</span>
@@ -1279,8 +1284,8 @@
 
           <div class="unifying-grid">
      -->
-    
-            <!-- Pillar 1 -->
+
+    <!-- Pillar 1 -->
     <!-- 
             <div class="unifying-card">
               <h4 class="unifying-title">Revenue Lifecycle Management (RLM)</h4>
@@ -1291,7 +1296,7 @@
               </p>
             </div>
 -->
-            <!-- Pillar 2 -->
+    <!-- Pillar 2 -->
     <!-- 
             <div class="unifying-card">
               <h4 class="unifying-title">Salesforce CPQ &amp; Billing</h4>
@@ -1302,8 +1307,8 @@
               </p>
             </div>
 -->
-            <!-- Pillar 3 -->
-     <!-- 
+    <!-- Pillar 3 -->
+    <!-- 
             <div class="unifying-card">
               <h4 class="unifying-title">Edge-Case Architecture</h4>
               <p class="unifying-desc">
@@ -1313,8 +1318,8 @@
               </p>
             </div>
 -->
-            <!-- Pillar 4 -->
-      <!-- 
+    <!-- Pillar 4 -->
+    <!-- 
             <div class="unifying-card">
               <h4 class="unifying-title">PLM Asset Strategy</h4>
               <p class="unifying-desc">
@@ -1324,8 +1329,8 @@
             </div>
 -->
 
-            <!-- Pillar 5 -->
-     <!-- 
+    <!-- Pillar 5 -->
+    <!-- 
             <div class="unifying-card">
               <h4 class="unifying-title">Financial Governance</h4>
               <p class="unifying-desc">
@@ -1341,7 +1346,7 @@
    
     </section>
    -->
-        <hr class="transition-hr" id="more" />
+    <hr class="transition-hr" id="more" />
     <!-- Companies Worked With -->
     <section class="contentsection" id="worked">
       <h3 class="section-heading-blue">
@@ -1352,7 +1357,7 @@
           <div class="logo-text">Amtrak</div>
           <img src="salesrev_files/img/amtrak.png" alt="Amtrak Logo" />
         </div>
-                <div class="grid-item">
+        <div class="grid-item">
           <div class="logo-text">Truist</div>
           <img src="salesrev_files/img/truist.png" alt="Truist Logo" />
         </div>
@@ -1378,7 +1383,7 @@
     <hr class="transition-hr" id="more" />
     <footer class="site-footer">
       <p class="footer-text">
-        
+
         <!--
         &copy; 2026. Code and frameworks are open-sourced under
         the
@@ -1394,4 +1399,5 @@
       </p>
     </footer>
   </body>
+
 </html>
