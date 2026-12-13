@@ -1,0 +1,1530 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="The BIG PLOT Enterprise Architecture Framework — Architecture in Action."
+    />
+    <title>The BIG PLOT Enterprise Framework | Architecture in Action</title>
+    <style>
+      :root {
+        --ink: #172238;
+        --muted: #687386;
+        --line: #e5e9ef;
+        --paper: #f7f8fa;
+        --white: #fff;
+        --accent: #d97736;
+        --navy: #172b4d;
+        --soft: #edf2f8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 90px;
+      }
+      body {
+        width: 80%;
+        margin: 0 auto;
+        background: #fff;
+        /*
+        background: var(--paper);
+        color: var(--ink);
+        */
+        font-family:
+          Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        line-height: 1.65;
+      }
+      h1 {
+        font-size: 36px;
+        font-weight: 400;
+        color: #0066cc;
+      }
+      h3 {
+        color: #0066cc;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-inner {
+        max-width: 1240px;
+        margin: auto;
+        padding: 15px 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .brand {
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        font-size: 12px;
+        text-transform: uppercase;
+      }
+      .brand em {
+        font-style: normal;
+        color: var(--accent);
+      }
+      .toplinks {
+        display: flex;
+        gap: 22px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .toplinks a:hover,
+      .side a:hover {
+        color: var(--accent);
+      }
+
+      .intro {
+        padding: 38px 0 54px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 20px;
+      }
+      .intro1 {
+        font-size: clamp(38px, 5.5vw, 66px);
+        line-height: 1.04;
+        margin: 18px 0 20px;
+        max-width: 850px;
+        letter-spacing: 1px;
+        color: #1e3a8a;
+        color: #4682b4;
+        color: #0066cc;
+      }
+      .kicker,
+      .eyebrow {
+        font-size: 10px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        font-weight: 800;
+        color: var(--accent);
+      }
+      .hline {
+        color: #fff;
+        border-bottom: 1px solid #ccc;
+      }
+      .intro p {
+        max-width: 700px;
+        color: var(--muted);
+        font-size: 17px;
+        margin: 0;
+      }
+      .pillars {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 34px;
+      }
+      .pillar {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 18px;
+      }
+      .pillar b {
+        display: block;
+        font-size: 14px;
+        color: var(--navy);
+      }
+      .pillar span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .slide {
+        background: #fff;
+        /*
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 34px 38px;
+        margin: 22px 0;
+        box-shadow: 0 4px 18px rgba(22, 39, 65, 0.025);
+        scroll-margin-top: 88px;
+        */
+        padding-top: 40px;
+        border-bottom: 1px solid #e5e5e5;
+      }
+
+      .subtitle {
+        font-size: 16px;
+        color: var(--muted);
+        margin: 0 0 24px;
+        max-width: 850px;
+      }
+      .hline span {
+        color: #c3cad4;
+        margin: 0 5px;
+      }
+      .slide p {
+        margin: 12px 0;
+        color: #465267;
+      }
+      .slide ul {
+        padding-left: 22px;
+        margin: 18px 0;
+      }
+      .slide li {
+        padding: 5px 0;
+        color: #465267;
+      }
+      .stack {
+        display: grid;
+        gap: 4px;
+        margin: 20px 0;
+      }
+      .stack p {
+        padding: 12px 15px;
+        background: var(--soft);
+        border-radius: 8px;
+        margin: 0;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        margin: 24px 0 4px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        min-width: 700px;
+        font-size: 13px;
+        line-height: 1.55;
+      }
+      th {
+        text-align: left;
+        background: #f0f3f7;
+        color: var(--navy);
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        padding: 14px 15px;
+      }
+      td {
+        vertical-align: top;
+        padding: 14px 15px;
+        border-top: 1px solid var(--line);
+        color: #465267;
+      }
+      tr:nth-child(even) td {
+        background: #fcfcfd;
+      }
+      td:first-child {
+        font-weight: 700;
+        color: var(--navy);
+        min-width: 170px;
+      }
+      blockquote {
+        margin: 25px 0;
+        padding: 18px 22px;
+        border-left: 3px solid var(--accent);
+        background: #f8f5f1;
+        color: var(--navy);
+        font-size: 19px;
+        font-weight: 650;
+      }
+      .footer {
+        padding: 32px 0;
+        color: #98a1af;
+        font-size: 12px;
+        text-align: center;
+      }
+      @media (max-width: 900px) {
+        .layout {
+          grid-template-columns: 1fr;
+          padding: 20px 16px 70px;
+        }
+        .side {
+          position: relative;
+          top: auto;
+          max-height: none;
+          display: flex;
+          overflow: auto;
+          gap: 6px;
+          padding: 0 0 10px;
+          border-bottom: 1px solid #999;
+        }
+        .side-label {
+          display: none;
+        }
+        .side a {
+          white-space: nowrap;
+          background: #fff;
+          border: 1px solid var(--line);
+        }
+        .side a span {
+          display: none;
+        }
+        .toplinks {
+          display: none;
+        }
+        .pillars {
+          grid-template-columns: 1fr;
+        }
+        .slide {
+          padding: 26px 22px;
+        }
+      }
+      @media print {
+        .topbar,
+        .side {
+          display: none;
+        }
+        .layout {
+          display: block;
+          max-width: none;
+          padding: 0;
+        }
+        .slide {
+          break-inside: avoid;
+          box-shadow: none;
+        }
+        body {
+          background: #fff;
+        }
+      }
+
+      /* --- BIG PLOT --- */
+
+      .bigplot-container {
+        max-width: 980px;
+        margin: 0 auto;
+      }
+
+      /* Step 1: Universal Dilemma */
+      .bigplot-h3 {
+        margin-bottom: 36px;
+      }
+
+      .bigplot-eyebrow {
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #555555;
+        margin: 0 0 8px;
+      }
+
+      .bigplot-h3 h2 {
+        font-size: 1.85rem;
+        font-weight: 800;
+        margin: 0 0 14px;
+        color: #111111;
+      }
+
+      .bigplot-h3 p {
+        font-size: 1.05rem;
+        color: #333333;
+        margin: 0;
+      }
+
+      /* Step 2: BIG PLOT Framework */
+      .bigplot-framework-header {
+        margin-bottom: 20px;
+      }
+
+      .bigplot-framework-header h3 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin: 0 0 6px;
+        color: #111111;
+      }
+
+      .bigplot-framework-header p {
+        font-size: 0.98rem;
+        color: #555555;
+        margin: 0;
+      }
+
+      .bigplot-band {
+        border: 1.5px solid #111111;
+        border-radius: 8px;
+        padding: 16px 20px;
+        background-color: #fafafa;
+        margin-bottom: 16px;
+      }
+
+      .bigplot-band-title {
+        font-weight: 700;
+        font-size: 1rem;
+        color: #111111;
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .bigplot-band-text {
+        font-size: 0.94rem;
+        color: #333333;
+      }
+
+      .bigplot-pillars-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+
+      .bigplot-pillar-card {
+        border: 1.5px solid #111111;
+        border-radius: 8px;
+        padding: 18px;
+        background-color: #ffffff;
+      }
+
+      .bigplot-pillar-card h4 {
+        margin: 0 0 10px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #111111;
+        border-bottom: 1px solid #e5e5e5;
+        padding-bottom: 8px;
+      }
+
+      .bigplot-pillar-card p {
+        margin: 0;
+        font-size: 0.92rem;
+        line-height: 1.55;
+        color: #333333;
+      }
+
+      /* Step 3: Mantra Punchline */
+      .bigplot-mantra {
+        border-left: 4px solid #111111;
+        margin: 28px 0 0;
+        padding: 20px 24px;
+        background-color: #f4f4f4;
+        border-radius: 0 8px 8px 0;
+      }
+
+      .bigplot-mantra-quote {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #111111;
+        margin: 0 0 10px;
+      }
+
+      .bigplot-mantra-sub {
+        font-size: 0.96rem;
+        color: #333333;
+        margin: 0;
+      }
+
+      /* Sticky Notes stickynote */
+
+      /* Optional Whiteboard Container */
+      .whiteboard-container {
+        background-color: #f8f9fa;
+        background-image: radial-gradient(#e0e0e0 1px, transparent 1px);
+        background-size: 20px 20px;
+        padding: 40px 20px;
+        border: 8px solid #d1d5db;
+        border-radius: 8px;
+      }
+      .whiteboard-container2 {
+        background-color: #fff;
+        background-size: 20px 20px;
+        padding: 40px 20px;
+        border: 8px solid #d1d5db;
+        border-radius: 8px;
+      }
+
+      .stickynote-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        /* 3 equal-width columns */
+        grid-auto-rows: 1fr;
+        /* Forces EVERY note to match the tallest note's height */
+        gap: 24px 20px;
+        /* Row gap and column gap */
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      /* Makes column wrappers transparent to the grid so notes align across rows */
+      .stickynote-column-left,
+      .stickynote-column-center,
+      .stickynote-column-right {
+        display: contents;
+      }
+
+      /* Realistic Sticky Note (Uniform Height & Width, No Animation) */
+      .stickynote-note {
+        position: relative;
+        height: 100%;
+        width: 100%;
+        min-height: 200px;
+        padding: 42px 20px 28px 20px;
+        /* Clears top adhesive strip and bottom curl */
+        box-sizing: border-box;
+        text-align: left;
+        font-family: "Kalam", "Patrick Hand", sans-serif;
+        font-size: 17px;
+        /* Slightly larger so handwritten strokes stay clear */
+        font-weight: 400;
+        line-height: 1.4;
+        /* Prevents tall letters from colliding across lines */
+        letter-spacing: 0.2px;
+        /* Adds breathing room between characters */
+        color: #222222;
+        /* Dark marker ink contrast on yellow */
+
+        /* Warm yellow & darker top adhesive strip */
+        background: linear-gradient(
+          180deg,
+          #d6cb6d 0%,
+          #d8cd6f 32px,
+          #e5db7d 34px,
+          #e4da7b 100%
+        );
+
+        /* Slight bottom-left curve for lifted paper look */
+        border-bottom-left-radius: 35px 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.12);
+        z-index: 1;
+      }
+
+      /* Optional: Make bold lead-in titles look like thicker marker */
+      .stickynote-note strong,
+      .stickynote-note b {
+        font-weight: 700;
+        color: inherit;
+      }
+
+      /* Deep cast shadow under the lifted bottom-left corner */
+      .stickynote-note::before {
+        content: "";
+        position: absolute;
+        bottom: 8px;
+        left: 6px;
+        width: 55%;
+        height: 20px;
+        background: rgba(0, 0, 0, 0.28);
+        transform: rotate(-4deg);
+        filter: blur(5px);
+        z-index: -1;
+      }
+
+      /* Folded/curled paper flap on the bottom-left */
+      .stickynote-note::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 45px;
+        height: 22px;
+        background: linear-gradient(
+          155deg,
+          #f2ea9b 0%,
+          #dfd474 55%,
+          #bfb456 100%
+        );
+        border-top-right-radius: 12px 8px;
+        border-bottom-left-radius: 35px 12px;
+        box-shadow: 2px -2px 4px rgba(0, 0, 0, 0.12);
+        transform: rotate(-3deg);
+        transform-origin: bottom left;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#top">ARCHITECTURE <em>IN ACTION</em></a>
+        <nav class="toplinks">
+          <a href="#highergoals">Higher Goals</a>
+          <a href="#problem">Problem</a>
+          <a href="#solution">Solution</a>
+          <!--
+          <a href="#">WALK</a>
+          <a href="#">CAP GPT</a>
+          <a href="#">TEND</a>
+          -->
+        </nav>
+      </div>
+    </header>
+
+    <section>
+      <section>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px">
+          <div>
+            <p class="kicker">Enterprise Framework · Operating Model</p>
+            <br />
+            <p class="intro1">The BIG PLOT<br />Enterprise Framework</p>
+
+            <p>
+              A practical framework for aligning business direction,
+              integration, governance, delivery pipeline, operational
+              continuity, and technical-debt sustainability — with enterprise
+              outcomes at the center.
+            </p>
+          </div>
+          <div>
+            <img
+              src="the_bigplot.png"
+              alt="GT"
+              style="width: 40vw; height: auto; object-fit: contain"
+            />
+          </div>
+        </div>
+        <br />
+
+        <div class="pillars">
+          <div class="pillar">
+            <p style="color: #1e3a8a">BIG</p>
+            <p>Business Alignment · Integration · Governance</p>
+          </div>
+          <div class="pillar">
+            <p style="color: #1e3a8a">PLOT</p>
+            <p>Pipeline · Lights On · Technical Debt</p>
+          </div>
+          <div class="pillar">
+            <p style="color: #1e3a8a">The operating principle</p>
+            <p>
+              Make trade-offs explicit. Arbitrate across competing priorities.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide overview" id="highergoals">
+        <h1>The Higher Goals</h1>
+        <table>
+          <tbody>
+            <tr>
+              <td
+                style="
+                  color: #1e3a8a;
+                  border-top: none !important;
+                  border-bottom: none !important;
+                "
+              >
+                <h3>Three Higher Goals</h3>
+              </td>
+              <td
+                style="
+                  color: #1e3a8a;
+                  border-top: none !important;
+                  border-bottom: none !important;
+                "
+              >
+                <h3>Questions Answered</h3>
+              </td>
+              <td
+                style="
+                  color: #1e3a8a;
+                  border-top: none !important;
+                  border-bottom: none !important;
+                "
+              >
+                <h3>Primary Shareholders</h3>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 style="color: #4682b4">
+          From Board, Shareholder &amp; Citizen Point of View -
+        </h3>
+        <h3>Business or Cirizen Services</h3>
+
+        <p class="subtitle">
+          Real-world products, Sustainable value, and Stakeholder or Citizen
+          trust
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr>
+                <td>
+                  Delivering Essential Products, Services &amp; Everyday Value
+                </td>
+                <td>
+                  Private: Are we consistently putting high-quality, affordable
+                  products and services into customers&#x27; hands better than
+                  competitors?<br />Gov: Are we reliably delivering essential
+                  public services that improve citizens&#x27; daily lives and
+                  communities?
+                </td>
+                <td>
+                  Private: Customers, CEO, Chief Merchandising / Product Officer
+                  &amp; Store Ops<br />Gov: Citizens, Agency Director &amp;
+                  Mission Delivery Leaders
+                </td>
+              </tr>
+              <tr>
+                <td>Sustainable Profitability &amp; Fiscal Stewardship</td>
+                <td>
+                  Private: Are our store and digital operations generating
+                  healthy, repeatable profits and margin growth to reinvest in
+                  the enterprise?<br />Gov: Are we maximizing mission impact per
+                  taxpayer dollar while staying within legislative budget
+                  mandates?
+                </td>
+                <td>
+                  Private: CFO, CEO &amp; Business Unit Presidents<br />Gov:
+                  CFO, Budget Director, Appropriators &amp; Taxpayers
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  Shareholder Returns, Board Governance &amp; Public Trust
+                </td>
+                <td>
+                  Private: Are we compounding long-term enterprise value,
+                  managing risk, and honoring our fiduciary duty to the Board
+                  and shareholders?<br />Gov: Are we upholding public trust,
+                  transparency, and statutory accountability to elected leaders
+                  and citizens?
+                </td>
+                <td>
+                  Private: Board of Directors, Shareholders &amp; CEO<br />Gov:
+                  Citizens, Executive Branch &amp; Oversight Committees
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="color: #4682b4">
+          From C-Level & Stakeholder Point of View -
+        </h3>
+        <h3>Enterprise IT/EA Practice</h3>
+        <p class="subtitle">
+          Anchoring EA to enterprise and agency outcomes rather than IT silos
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr>
+                <td>Supporting Business Agility &amp; Growth</td>
+                <td>
+                  Private: How fast can we launch products, enter new markets,
+                  scale operations, or integrate acquisitions without breaking
+                  things?<br />Gov: How fast can we implement policy mandates,
+                  launch citizen services, scale programs, or integrate across
+                  agencies?
+                </td>
+                <td>
+                  Private: CEO &amp; Business Unit Heads<br />Gov: Agency
+                  Director, Program &amp; Policy Leaders
+                </td>
+              </tr>
+              <tr>
+                <td>Operational Introduction, Resilience &amp; Risk</td>
+                <td>
+                  Will our core systems stay up, stay secure, and pass
+                  regulatory audits as we scale?
+                </td>
+                <td>COO, CTO, CISO, Risk &amp; Compliance</td>
+              </tr>
+              <tr>
+                <td>Portfolio Efficiency &amp; ROI</td>
+                <td>
+                  Are we getting maximum value for every dollar spent, or
+                  bleeding budget on redundancy and legacy maintenance?
+                </td>
+                <td>CFO, CIO / CTO</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>PMO Practice</h3>
+        <p class="subtitle">
+          Predictable execution rather than administrative status tracking: WALK
+          Framework (Waterfall, Agile, Kanban)
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr>
+                <td>Strategy-to-Execution Alignment</td>
+                <td>
+                  Private: Are our teams building the top priorities that move
+                  revenue and market share, or chasing disconnected pet
+                  projects?<br />Gov: Are program funds and staff directly
+                  advancing legislative mandates and citizen outcomes?
+                </td>
+                <td>
+                  Private: CEO, Chief Strategy Officer &amp; Business Unit
+                  Heads<br />Gov: Agency Director, Program &amp; Policy Leaders
+                </td>
+              </tr>
+              <tr>
+                <td>Predictability, Speed &amp; Delivery Flow</td>
+                <td>
+                  Will our critical initiatives launch on time and on
+                  budget—using the right Waterfall, Agile, or Kanban cadence
+                  without bottlenecks?
+                </td>
+                <td>COO, CIO / CTO &amp; VP of Engineering / Delivery</td>
+              </tr>
+              <tr>
+                <td>Resource Optimization &amp; Capital Discipline</td>
+                <td>
+                  Are our finite people and capital dollars allocated to the
+                  highest-ROI initiatives, or trapped in stalled, duplicate, or
+                  low-value work?
+                </td>
+                <td>CFO, CHRO &amp; Portfolio / Investment Committee</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Tech &amp; Operations Practice</h3>
+        <p class="subtitle">
+          Uninterrupted continuity, trust, and efficiency rather than reactive
+          ticket-fixing – TEND Framework
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr>
+                <td>Uninterrupted Continuity &amp; Customer / Citizen Trust</td>
+                <td>
+                  Private: Will our stores, apps, and checkout systems stay fast
+                  and available during peak demand so we never lose revenue or
+                  trust?<br />Gov: Will mission-critical citizen services remain
+                  reliable and accessible 24/7 without public disruption?
+                </td>
+                <td>
+                  Private: CEO, COO &amp; Store / Business Operations Heads<br />Gov:
+                  Agency Director &amp; Mission Operations Leaders
+                </td>
+              </tr>
+              <tr>
+                <td>Cyber Resilience, Compliance &amp; Rapid Recovery</td>
+                <td>
+                  Are our B · I · P · LO pillars and G · T connections actively
+                  monitored, patched, and defended—and how fast can we recover
+                  from an outage?
+                </td>
+                <td>CISO, CIO / CTO, Chief Risk Officer &amp; Compliance</td>
+              </tr>
+              <tr>
+                <td>Operational Scalability &amp; Cost-to-Serve Efficiency</td>
+                <td>
+                  Can we scale transactions, stores, and digital engagement
+                  without linearly inflating headcount, cloud spend, or
+                  operational toil?
+                </td>
+                <td>CFO, CIO / CTO &amp; VP of Infrastructure / Operations</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Backend Core Systems</h3>
+        <p class="subtitle">
+          Transactional scale, and Compliance – CAP GTC Framework (Predictable
+          Core)
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr>
+                <td>Single Source of Truth &amp; Enterprise Data Integrity</td>
+                <td>
+                  Private: Do we have one accurate, real-time view of inventory,
+                  pricing, orders, and customers across every store and
+                  channel?<br />Gov: Do we have a unified, authoritative record
+                  of citizen cases, eligibility, and entitlements across
+                  programs?
+                </td>
+                <td>
+                  Private: CEO, CDO, Chief Merchandising &amp; Supply Chain
+                  Officers<br />Gov: Agency Director, CDO &amp; Program
+                  Administrators
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  High-Volume Transactional Reliability &amp; Financial Control
+                </td>
+                <td>
+                  Can our core engines process millions of daily checkouts,
+                  payments, and ledger updates accurately with full auditability
+                  and zero data loss?
+                </td>
+                <td>CFO, COO, Chief Risk Officer &amp; Internal Audit</td>
+              </tr>
+              <tr>
+                <td>Modular Speed &amp; API-Ready Extensibility (CAP GTC)</td>
+                <td>
+                  Can our core systems expose clean, reusable services and data
+                  so Engagement and Probabilistic layers innovate rapidly
+                  without rewrites?
+                </td>
+                <td>CIO / CTO, Chief Product Officer &amp; Chief Architect</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Engagement Systems</h3>
+        <p class="subtitle">
+          Agility, Interaction, Journey, Customer/Citizen Adoptability - CAP GTC
+          Framework (Engagement)
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr>
+                <td>Customer / Citizen Adoption, Loyalty &amp; Experience</td>
+                <td>
+                  Private: Are we delivering effortless, personalized digital
+                  and in-store experiences that grow foot traffic, basket size,
+                  and repeat loyalty?<br />Gov: Are citizen-facing portals
+                  intuitive, inclusive, and accessible enough to drive
+                  self-service adoption and public trust?
+                </td>
+                <td>
+                  Private: CEO, CCO / CMO &amp; Chief Product Officer<br />Gov:
+                  Agency Director, Chief Experience Officer &amp; Public Affairs
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  Omnichannel Consistency &amp; Feature Velocity (CAP GTC)
+                </td>
+                <td>
+                  Can we launch new features, offers, and touchpoints
+                  consistently across mobile, web, and store kiosks in days
+                  rather than months?
+                </td>
+                <td>
+                  Chief Product Officer, CIO / CTO &amp; Digital Experience Lead
+                </td>
+              </tr>
+              <tr>
+                <td>Brand Trust, Accessibility &amp; Consent-Driven Data</td>
+                <td>
+                  Are every customer and citizen interaction compliant with
+                  accessibility standards, transparent with personal data, and
+                  friction-free?
+                </td>
+                <td>General Counsel, Chief Privacy Officer, CISO &amp; Risk</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Probabilistic Systems</h3>
+        <p class="subtitle">Intelligence to measurable decision advantage</p>
+
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr>
+                <td>Predictive Foresight, Margin &amp; Decision Advantage</td>
+                <td>
+                  Private: Can we accurately forecast store demand, optimize
+                  fresh produce inventory, personalize offers, and cut waste
+                  before it hits the P&amp;L?<br />Gov: Can we anticipate
+                  service surges, detect fraud or anomalies early, and allocate
+                  program resources proactively?
+                </td>
+                <td>
+                  Private: CEO, Chief Supply Chain / Merchandising &amp; Revenue
+                  Officers<br />Gov: Agency Director, Program &amp; Policy
+                  Leaders
+                </td>
+              </tr>
+              <tr>
+                <td>Embedded Intelligence Across Core &amp; Engagement</td>
+                <td>
+                  Are our models seamlessly augmenting Backend Core operations
+                  and Engagement touchpoints in real time with automated
+                  next-best actions?
+                </td>
+                <td>
+                  Chief Data &amp; AI Officer (CDAO), CIO / CTO &amp; Product
+                </td>
+              </tr>
+              <tr>
+                <td>Responsible AI Governance, Accuracy &amp; Auditability</td>
+                <td>
+                  Can we prove our models are fair, explainable, free from
+                  harmful drift or hallucinations, and compliant with evolving
+                  AI regulations?
+                </td>
+                <td>
+                  General Counsel, Chief Risk Officer, CISO &amp; Compliance
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="contentsection" id="problem">
+        <h1 class="section-heading-dark">
+          The Problem: Why Transformations Stall
+        </h1>
+
+        <div class="whiteboard-container">
+          <div class="stickynote-row">
+            <div class="stickynote-column-left">
+              <div class="stickynote-note" style="color: #1b4988">
+                <strong>Business Friction:</strong> Fragmented end-to-end
+                processes complicated by competing policy mandates, departmental
+                silos, and compliance hurdles.
+              </div>
+            </div>
+            <div class="stickynote-column-center">
+              <div class="stickynote-note">
+                <strong>Architectural Rigidity:</strong> Tightly coupled legacy
+                platforms that lack the modularity to absorb mergers,
+                acquisitions, or new program launches.
+              </div>
+            </div>
+            <div class="stickynote-column-right">
+              <div class="stickynote-note" style="color: #b91c1c">
+                <strong>Strategic Governance:</strong> The constant tension
+                between accelerating delivery velocity and enforcing strict
+                security, privacy, and statutory guardrails.
+              </div>
+            </div>
+          </div>
+
+          <br />
+          <div class="stickynote-row">
+            <div class="stickynote-column-left">
+              <div class="stickynote-note" style="color: #1b4988">
+                <strong>Planning Risk:</strong> Current, Downstream and future
+                anomalies that threaten operational continuity, audit readiness
+                and regulatory compliance.
+              </div>
+            </div>
+            <div class="stickynote-column-center">
+              <div class="stickynote-note">
+                <strong>Transformation Lag:</strong> Execution drag and
+                organizational friction when translating executive strategy into
+                day-to-day platform delivery.
+              </div>
+            </div>
+            <div class="stickynote-column-right">
+              <div class="stickynote-note" style="color: #b91c1c">
+                <strong>Technical Pile-up:</strong> Unchecked total cost of
+                ownership (TCO) and mounting technical debt that steadily erode
+                enterprise margins and innovation budgets.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contentsection" id="solution">
+        <h1 class="section-heading-dark">
+          The Solution: The BIG PLOT Operating Model
+        </h1>
+        <div class="bigplot-h3">
+          <p>
+            Every large transformation pulls an organization in competing
+            directions. Program leaders push for speed and new capabilities,
+            operations teams demand stability and security, and finance demands
+            lower costs and zero technical debt. When teams optimize for their
+            own corner in isolation, projects stall, budgets bloat, and data
+            silos multiply.
+          </p>
+          <br />
+          <p>
+            <strong
+              >Six interconnected pillars that align strategy, delivery, and
+              lifecycle sustainability:</strong
+            >
+          </p>
+        </div>
+
+        <!-- THE BIG PLOT FRAMEWORK -->
+        <div class="whiteboard-container2">
+          <div class="bigplot-framework">
+            <!-- Top Cross-Cutting Governance Band -->
+            <div class="bigplot-band">
+              <span class="bigplot-band-title"
+                >G — Governance (Cross-Cutting)</span
+              >
+              <span class="bigplot-band-text">
+                Security-by-design, Paved Roads (reference architectures),
+                compliance guardrails, Architecture Decision Records (ADRs), and
+                exception arbitration across all pillars.
+              </span>
+            </div>
+
+            <!-- Four Core Vertical Pillars -->
+            <div class="bigplot-pillars-grid">
+              <div class="bigplot-pillar-card">
+                <h4>B — Business Alignment</h4>
+                <p>
+                  Executive strategy translation, policy mandate mapping,
+                  capability modeling, value-stream &amp; customer/citizen
+                  journey design, solution architecture, M&amp;A / inter-agency
+                  alignment.
+                </p>
+              </div>
+
+              <div class="bigplot-pillar-card">
+                <h4>I — Integration</h4>
+                <p>
+                  API standards, canonical data models, data governance,
+                  cross-department and inter-agency interoperability,
+                  eliminating point-to-point silos.
+                </p>
+              </div>
+
+              <div class="bigplot-pillar-card">
+                <h4>P — Pipeline</h4>
+                <p>
+                  Future horizon planning, investment prioritization, new
+                  project budgeting &amp; TCO sizing, vendor selection &amp;
+                  build-vs.-buy, in-flight guidance, platform reuse.
+                </p>
+              </div>
+
+              <div class="bigplot-pillar-card">
+                <h4>LO — Lights On</h4>
+                <p>
+                  Engineering design, production uptime, runtime security,
+                  disaster recovery, vulnerability patching, capacity scaling,
+                  SLA resilience.
+                </p>
+              </div>
+            </div>
+
+            <!-- Bottom Cross-Cutting Technical Debt Band -->
+            <div class="bigplot-band">
+              <span class="bigplot-band-title"
+                >T — Technical Debt (Cross-Cutting)</span
+              >
+              <span class="bigplot-band-text">
+                Legacy decommissioning, application rationalization, license
+                consolidation, refactoring roadmaps, and Run-vs.-Grow budget
+                rebalancing.
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: THE MANTRA PUNCHLINE -->
+        <blockquote class="bigplot-mantra">
+          <p class="bigplot-mantra-quote">
+            "Conflicts across the BIG PLOT are natural. Enterprise Architecture
+            does not stop the work—it does the arbitrage among them."
+          </p>
+          <p class="bigplot-mantra-sub">
+            Whether balancing Sales velocity against ASC 606 compliance in
+            global Quote-to-Cash, or balancing rapid policy delivery against
+            statutory privacy in state Health and Human Services, Enterprise
+            Architecture surfaces the exact trade-offs so leadership can move
+            forward with confidence.
+          </p>
+        </blockquote>
+      </section>
+
+      <!--
+      <section class="slide" id="bigplot">
+        <h1>The BIG PLOT Enterprise Architecture Framework</h1>
+        <p class="subtitle">
+          CORE MANTRA<br />“Conflicts across the BIG PLOT are natural.
+          Enterprise Architecture does not stop the work—it does the arbitrage
+          among them.”
+        </p>
+
+        <div class="table-wrap">
+          <table style="width: 100%; table-layout: fixed">
+            <tbody>
+              <tr>
+                <td colspan="4" style="text-align: center">
+                  <b>G — Governance</b> <br />
+                  Security-by-design, Reference architectures, compliance
+                  guardrails, Architecture Decision Records (ADRs), exception
+                  arbitration
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <b>B — Business Alignment</b> <br />
+                  Executive strategy translation, policy mandate mapping,
+                  business capability modeling, value-stream design,
+                  customer/citizen journey mapping, solution architecture,
+                  M&A/inter-agency alignment, executive KPI linkage
+                </td>
+                <td>
+                  <b>I — Integration</b> <br />
+                  API standards, canonical data models, data governance,
+                  cross-department & inter-agency interoperability, eliminating
+                  point-to-point data silos
+                </td>
+                <td>
+                  <b>P — Pipeline</b> <br />
+                  Future horizon planning, investment prioritization, budgeting
+                  for new projects, Total Cost of Ownership (TCO) sizing, vendor
+                  selection, build-vs.-buy analysis, ongoing in-flight project
+                  guidance, platform reuse and new project implementation.
+                </td>
+                <td>
+                  <b>LO — Lights On</b> <br />
+                  Engineering design, production uptime, runtime security,
+                  disaster recovery, vulnerability patching, capacity scaling,
+                  SLA resilience
+                </td>
+              </tr>
+              <tr>
+                <td colspan="4" style="text-align: center">
+                  <b>T - Technical Debt</b> <br />
+                  Legacy decommissioning, application rationalization, license
+                  consolidation, refactoring roadmaps, Run-vs.-Grow budget
+                  rebalancing
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <br />
+        <p class="subtitle">BIG — Enterprise Direction &amp; Guardrails</p>
+        <p>PLOT — Execution &amp; Lifecycle Management</p>
+      </section>
+      -->
+
+      <section class="slide" id="section-14">
+        <h3>Unpleasant Trade-offs</h3>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Natural Conflict</th>
+                <th>Failure Mode Without EA</th>
+                <th>How EA Arbitrates the Trade-Off</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  Pipeline vs. Technical Debt<br />(Speed vs. Sustainability)
+                </td>
+                <td>
+                  Teams take shortcuts or buy quick point tools to hit
+                  deadlines, creating fragile legacy debt.
+                </td>
+                <td>
+                  Intentional Debt: Approve fast launch today, with funded
+                  backlog locked next quarter to refactor onto core standards.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  Business Alignment vs. Integration<br />(Local Speed vs.
+                  Enterprise Unity)
+                </td>
+                <td>
+                  Each unit buys standalone vendors, creating disconnected data
+                  silos.
+                </td>
+                <td>
+                  Federated Standards: Allow specialized front-end tools for
+                  speed, but mandate shared APIs and canonical data models.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  Lights On &amp; Security vs. Pipeline<br />(Stability vs.
+                  Change)
+                </td>
+                <td>
+                  Operations and Security lock down releases, freezing new
+                  features.
+                </td>
+                <td>
+                  Risk-Tiered Paved Roads: Strict controls on core systems;
+                  automated, pre-approved deployment for edge apps.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="slide" id="section-15">
+        <h3>Pooling Diverse Talent<br /></h3>
+
+        <p class="subtitle">
+          Preventing an internal &#x27;body shop&#x27; or formal quality-gate
+          bottleneck
+        </p>
+
+        <ul>
+          <li>
+            Value-Stream Pods (Not Title Silos): Pair Business/Solution
+            Architects with Technical, Security, and Data Architects inside
+            shared value streams so everyone owns one BIG PLOT scorecard.
+          </li>
+
+          <li>
+            Paved Roads Over Quality Gates: Central senior architects build
+            pre-approved reference patterns, security controls, and APIs. Teams
+            on the Paved Road get zero review meetings.
+          </li>
+
+          <li>
+            Bi-Weekly Arbitrage Sessions: 45-minute working sessions to
+            structure quantified trade-offs (cost, speed, security, tech debt)
+            and log executive choices in lightweight Architecture Decision
+            Records (ADRs).
+          </li>
+
+          <li>
+            70 / 30 Time Allocation: Architects spend 70% of time embedded with
+            delivery squads solving live problems and 30% in the central
+            practice shaping pipeline budgets, vendor reviews, and debt
+            retirement.
+          </li>
+        </ul>
+      </section>
+
+      <section class="slide" id="section-16">
+        <h3>Measuring BIG PLOT Arbitrage</h3>
+        <p class="subtitle">One outcome metric per pillar</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pillar</th>
+                <th>Primary KPI</th>
+                <th>What Success Looks Like</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>B — Business Alignment</td>
+                <td>Strategic Budget Alignment Ratio</td>
+                <td>
+                  % of new project funding tied directly to top executive/policy
+                  goals with full TCO
+                </td>
+              </tr>
+              <tr>
+                <td>I — Integration</td>
+                <td>API &amp; Canonical Data Adoption</td>
+                <td>
+                  Reduction in custom point-to-point integrations across
+                  departments
+                </td>
+              </tr>
+              <tr>
+                <td>G — Governance</td>
+                <td>Paved Road &amp; Security Pass Rate</td>
+                <td>
+                  % of projects bypassing manual gates via secure Paved Roads;
+                  fast exception cycle time
+                </td>
+              </tr>
+              <tr>
+                <td>P — Pipeline</td>
+                <td>Early Shaping &amp; Vendor Reuse Rate</td>
+                <td>
+                  % of RFPs/initiatives shaped pre-funding using existing
+                  platforms
+                </td>
+              </tr>
+              <tr>
+                <td>LO — Lights On</td>
+                <td>SLA Uptime &amp; Change Failure Rate</td>
+                <td>
+                  Maintain core stability and security posture without slowing
+                  release velocity
+                </td>
+              </tr>
+              <tr>
+                <td>T — Technical Debt</td>
+                <td>Run-vs.-Grow Budget Ratio</td>
+                <td>
+                  Year-over-year shift from legacy maintenance to new capability
+                  investment
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="slide" id="section-17">
+        <h3>90-Day Rollout Roadmap</h3>
+        <p class="subtitle">
+          Standing up the BIG PLOT practice without disrupting active delivery
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Phase</th>
+                <th>Focus</th>
+                <th>Key Deliverables</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Days 1–30<br />Listen &amp; Baseline</td>
+                <td>
+                  Map current pain points and establish executive sponsorship
+                </td>
+                <td>
+                  • Align with CEO/Agency Head, CFO, CIO/CTO, and CISO on the 3
+                  Higher Goals<br />• Inventory active Pipeline, major Technical
+                  Debt, and top integration bottlenecks<br />• Publish the
+                  1-page BIG PLOT Arbitrage Charter
+                </td>
+              </tr>
+              <tr>
+                <td>Days 31–60<br />Pool &amp; Pave</td>
+                <td>Form initial pods and replace heavy review boards</td>
+                <td>
+                  • Stand up 2–3 cross-functional Value-Stream Pods (Business +
+                  Tech + Security)<br />• Publish first 2 &#x27;Paved Road&#x27;
+                  reference templates with built-in security<br />• Embed EA
+                  into pre-budgeting and vendor RFP intake gates
+                </td>
+              </tr>
+              <tr>
+                <td>Days 61–90<br />Arbitrate &amp; Measure</td>
+                <td>Run live trade-offs and report initial metrics</td>
+                <td>
+                  • Launch Bi-Weekly Arbitrage Sessions and lightweight ADR
+                  decision log<br />• Resolve first 3 cross-pillar conflicts
+                  (e.g., speed vs. vendor duplication)<br />• Present baseline
+                  BIG PLOT KPI scorecard to leadership
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h3>Example Common Questions During Rollout</h3>
+        <p class="subtitle">
+          Where do Security, Vendor Selection &amp; Budgeting Live
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Core Function</th>
+                <th>Primary Pillar</th>
+                <th>Secondary Pillar</th>
+                <th>How EA Executes It</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Security</td>
+                <td>G — Governance<br />(Security-by-Design)</td>
+                <td>LO — Lights On<br />(Runtime &amp; Compliance)</td>
+                <td>
+                  Builds security controls into Paved Roads upfront so teams
+                  pass audits by default and avoid late blockers.
+                </td>
+              </tr>
+              <tr>
+                <td>Vendor Selection</td>
+                <td>P — Pipeline<br />(Build vs. Buy / RFPs)</td>
+                <td>I — Integration<br />(API &amp; Data Fit)</td>
+                <td>
+                  Evaluates vendor shortlists pre-contract to prevent duplicate
+                  licenses, vendor lock-in, and disconnected silos.
+                </td>
+              </tr>
+              <tr>
+                <td>Budgeting for New Projects</td>
+                <td>B — Business Alignment<br />(Investment Priority)</td>
+                <td>P — Pipeline<br />(Pre-Funding Sizing)</td>
+                <td>
+                  Partners with CFO and sponsors before budgets lock to capture
+                  full Total Cost of Ownership (integration + lifecycle).
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="contentsection" id="articles">
+        <div class="articles-wrapper">
+          <h3 class="section-heading-dark">Frameworks &amp; Deep Dives</h3>
+
+          <div class="articles-list">
+            <div class="academic-card">
+              <span class="academic-category">
+                <b>A Starting Guide to EA Arbitrage: </b>
+              </span>
+              <a
+                style="
+                  color: #0077cc;
+                  text-decoration: underline;
+                  cursor: pointer;
+                "
+                href="Seven_Guardrail_Principles.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="academic-link"
+              >
+                Seven Guardrail Principles In Enterprise Architecture
+              </a>
+            </div>
+
+            <div class="academic-card">
+              <span class="academic-category"
+                ><b>
+                  How to Decouple, Orchestrate and Build Revenue Management in
+                  Waves:
+                </b>
+              </span>
+              <a
+                style="
+                  color: #0077cc;
+                  text-decoration: underline;
+                  cursor: pointer;
+                "
+                href="Breaking_the_Revenue_Monolith.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="academic-link"
+              >
+                Breaking the Revenue_Monolith
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer">© 2026 ARCHITECTURE IN ACTION.</div>
+    </section>
+  </body>
+</html>
