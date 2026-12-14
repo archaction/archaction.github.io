@@ -613,40 +613,53 @@
       color: #374151;
       margin-top: 8px;
     }
-    .touchpoint-section {
-      margin-top: 22px;
-      padding: 0 12px;
-    }
-    .touchpoint-label {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: #4b5563;
-      margin-bottom: 8px;
-    }
-    .touchpoint-section table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-      font-size: 12px;
-    }
-    .touchpoint-section th {
-      background-color: #f3f4f6;
-      color: #111827;
-      font-weight: 700;
-      text-align: left;
-      padding: 10px 12px;
-      border: 1.5px solid #111827;
-      vertical-align: top;
-    }
-    .touchpoint-section td {
-      background-color: #ffffff;
-      color: #1f2937;
-      padding: 10px 12px;
-      border: 1.5px solid #111827;
-      vertical-align: top;
-    }
+
+          .touchpoint-section {
+        margin-top: 22px;
+        padding: 0 12px;
+      }
+      .touchpoint-label {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #4b5563;
+        margin-bottom: 8px;
+      }
+      .touchpoint-section table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        border: 1.5px solid #111827;
+        border-radius: 8px;
+        overflow: hidden;
+        table-layout: fixed;
+        font-size: 12px;
+        border: none;
+      }
+      .touchpoint-section th {
+        background-color: #f3f4f6;
+        color: #111827;
+        font-weight: 700;
+        text-align: left;
+        padding: 10px 12px;
+        border-right: 2px solid #fff;
+        vertical-align: top;
+      }
+      .touchpoint-section td {
+        background-color: #ffffff;
+        color: #1f2937;
+        padding: 10px 12px;
+        border-right: 2px solid #fff;
+        vertical-align: top;
+      }
+      .touchpoint-section th:last-child,
+      .touchpoint-section td:last-child {
+        border-right: none;
+      }
+      .touchpoint-section tbody tr:last-child td {
+        border-bottom: none;
+      }
       
     </style>
   </head>
@@ -1583,59 +1596,13 @@
         </div>
       </section>
 
-      <section class="contentsection" id="articles">
-        <div class="articles-wrapper">
-          <h3 class="section-heading-dark">Frameworks &amp; Deep Dives</h3>
-
-          <div class="articles-list">
-            <div class="academic-card">
-              <span class="academic-category">
-                <b>A Starting Guide to EA Arbitrage: </b>
-              </span>
-              <a
-                style="
-                  color: #0077cc;
-                  text-decoration: underline;
-                  cursor: pointer;
-                "
-                href="Seven_Guardrail_Principles.html"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="academic-link"
-              >
-                Seven Guardrail Principles In Enterprise Architecture
-              </a>
-            </div>
-
-            <div class="academic-card">
-              <span class="academic-category"
-                ><b>
-                  How to Decouple, Orchestrate and Build Revenue Management in
-                  Waves:
-                </b>
-              </span>
-              <a
-                style="
-                  color: #0077cc;
-                  text-decoration: underline;
-                  cursor: pointer;
-                "
-                href="Breaking_the_Revenue_Monolith.html"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="academic-link"
-              >
-                Breaking the Revenue_Monolith
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
 
       
   <!-- Section Frameworks summaries: WaLK, TEND and CAP GPT -->
   <section>
-
+<h1 class="section-heading-dark">
+          Frameworks
+        </h1>
   <!-- 1. WALK FRAMEWORK (PMO): 4-Column Horizontal Execution Flow -->
   <!-- Structure rationale: WALK is a 4-part sequential PMO operating cadence from Intake (W) -> Hybrid Methodology (A) -> Flow Predictability (L) -> Capital & Value Discipline (K) -->
   <div class="framework-slide">
@@ -1906,6 +1873,61 @@
     </div>
   </div>
   </section>
+
+      <!-- Articles -->
+
+        <section class="contentsection" id="articles">
+        <div class="articles-wrapper">
+          <h1 class="section-heading-dark">
+            articles
+          </h1>
+
+          <div class="articles-list">
+            <div class="academic-card">
+              <span class="academic-category">
+                <b>A Starting Guide to EA Arbitrage: </b>
+              </span>
+              <a
+                style="
+                  color: #0077cc;
+                  text-decoration: underline;
+                  cursor: pointer;
+                "
+                href="Seven_Guardrail_Principles.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="academic-link"
+              >
+                Seven Guardrail Principles In Enterprise Architecture
+              </a>
+            </div>
+
+            <div class="academic-card">
+              <span class="academic-category"
+                ><b>
+                  How to Decouple, Orchestrate and Build Revenue Management in
+                  Waves:
+                </b>
+              </span>
+              <a
+                style="
+                  color: #0077cc;
+                  text-decoration: underline;
+                  cursor: pointer;
+                "
+                href="Breaking_the_Revenue_Monolith.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="academic-link"
+              >
+                Breaking the Revenue_Monolith
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+         <!-- Footer -->
       <div class="footer">© 2026 ARCHITECTURE IN ACTION.</div>
     </section>
   </body>
