@@ -483,6 +483,31 @@
   color: #000000 !important;
 }
 
+/* 1. Restore the 3-Column Grid */
+.stickynote-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 28px 24px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* 2. Keep column wrappers transparent to the grid */
+.stickynote-column-left,
+.stickynote-column-center,
+.stickynote-column-right {
+  display: contents;
+}
+
+/* 3. Stack into 1 column on small mobile screens */
+@media (max-width: 768px) {
+  .stickynote-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+
 /* Deep cast shadow under the lifted bottom-left corner */
 .stickynote-note::before {
   content: "";
