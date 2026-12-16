@@ -100,13 +100,54 @@
     margin: 14px 0;
     color: #334155;
   }
+  html {
+  scroll-behavior: smooth;
+}
+.ocean-nav {
+  position: sticky;
+  top: 0;
+  background-color: #ffffff;
+  border-bottom: 2px solid #cbd5e1;
+  padding: 12px 0;
+  margin-bottom: 24px;
+  display: flex;
+  gap: 12px;
+  z-index: 100;
+}
+.ocean-nav a {
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 16px;
+  color: #0f172a;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 8px 16px;
+}
+.ocean-nav a:hover {
+  background-color: #f8fafc;
+  border-color: #0f172a;
+}
+h2 {
+  scroll-margin-top: 70px; /* Prevents the sticky header from covering the heading */
+}
+
 </style>
 </head>
 <body>
 
-<h1>Salesforce Enterprise Architecture: OCEAN Hands-On Guide</h1>
+<h1>Salesforce Enterprise Architecture: OCEAN Hands-On Guide For Mentees To Practice</h1>
 
-<h2>O – Ownership &amp; Identity (Identity and Access Management)</h2>
+  <nav class="ocean-nav">
+  O</a>
+  <a href="#sec-c" title="Core Data Life Cycle">C</a>
+  <a href="#sec-e" title="Execution & Design Patterns">E</a>
+  <a href="#sec-a" title="APIs, Integration & Cryptography">A</a>
+  <a href="#sec-n" title="Next-Gen Delivery">N</a>
+</nav>
+
+
+<h2 id="sec-o">Ownership &amp; Identity (Identity and Access Management)</h2>
 
 <table>
   <thead>
@@ -233,7 +274,7 @@
   <li>Postman first requests a token from <code>https://login.microsoftonline.com/&lt;TENANT_ID&gt;/oauth2/v2.0/token</code>, then sends that Entra token to Salesforce's <code>/services/oauth2/token</code> endpoint with <code>grant_type=urn:ietf:params:oauth:grant-type:token-exchange</code>.</li>
 </ol>
 
-<h2>C – Core Data Life Cycle (LDV, Archiving &amp; Governance)</h2>
+<h2 id="sec-c">Core Data Life Cycle (LDV, Archiving &amp; Governance)</h2>
 
 <table>
   <thead>
@@ -285,7 +326,7 @@
   </li>
 </ol>
 
-<h2>E – Execution &amp; Application Design Patterns (Async Processing &amp; Event-Driven Architecture)</h2>
+<h2 id="sec-e">Execution &amp; Application Design Patterns (Async Processing &amp; Event-Driven Architecture)</h2>
 
 <table>
   <thead>
@@ -341,7 +382,7 @@
   </li>
 </ol>
 
-<h2>A – APIs, Integration &amp; Cryptography (Outbound Security &amp; Webhooks)</h2>
+<h2 id="sec-a">APIs, Integration &amp; Cryptography (Outbound Security &amp; Webhooks)</h2>
 
 <table>
   <thead>
@@ -411,7 +452,7 @@ System.debug('Status: ' + res.getStatusCode());</code></pre>
   </li>
 </ol>
 
-<h2>N – Next-Gen Delivery (DevOps &amp; Release Management)</h2>
+<h2 id="sec-n">Next Delivery (DevOps &amp; Release Management)</h2>
 
 <table>
   <thead>
@@ -493,7 +534,7 @@ System.debug('Status: ' + res.getStatusCode());</code></pre>
       <td>Index heavy queries; virtualize archived data instead of bloating storage.</td>
     </tr>
     <tr>
-      <td><strong>Execution &amp; Design Patterns</strong></td>
+      <td><strong>Enterprise &amp; Design Patterns</strong></td>
       <td>Platform Events + Async Flows / Queueable</td>
       <td>Decouple slow integrations from UI saves to prevent row locks.</td>
     </tr>
