@@ -431,122 +431,143 @@
       }
 
       /* Sticky Notes stickynote */
+/* Optional: Import handwritten fonts in your HTML <head> for a true marker look:
+   <link href="https://googleapis.com" rel="stylesheet"> */
 
-      /* Optional Whiteboard Container */
-      .whiteboard-container {
-        background-color: #f8f9fa;
-        background-image: radial-gradient(#e0e0e0 1px, transparent 1px);
-        background-size: 20px 20px;
-        padding: 40px 20px;
-        border: 8px solid #d1d5db;
-        border-radius: 8px;
-      }
-      .whiteboard-container2 {
-        background-color: #fff;
-        background-size: 20px 20px;
-        padding: 40px 20px;
-        border: 8px solid #d1d5db;
-        border-radius: 8px;
-      }
+/* Default Sticky Note (Warm Canary Yellow) */
+.stickynote-note {
+  --strip: #f5e56b;
+  --body: #fff380;
+  --curl-light: #fff69e;
+  --curl-mid: #ebd95e;
+  --curl-dark: #c9b73e;
+  --ink: #1a202c;
 
-      .stickynote-row {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        /* 3 equal-width columns */
-        grid-auto-rows: 1fr;
-        /* Forces EVERY note to match the tallest note's height */
-        gap: 24px 20px;
-        /* Row gap and column gap */
-        width: 100%;
-        margin: 0 auto;
-      }
+  position: relative;
+  height: 100%;
+  width: 100%;
+  min-height: 200px;
+  padding: 42px 20px 28px 20px;
+  box-sizing: border-box;
+  text-align: left;
+  font-family: "Kalam", "Patrick Hand", sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.2px;
+  color: var(--ink);
 
-      /* Makes column wrappers transparent to the grid so notes align across rows */
-      .stickynote-column-left,
-      .stickynote-column-center,
-      .stickynote-column-right {
-        display: contents;
-      }
+  background: linear-gradient(
+    180deg,
+    var(--strip) 0%,
+    var(--strip) 32px,
+    var(--body) 34px,
+    var(--body) 100%
+  );
+  border-bottom-left-radius: 35px 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.14);
+  z-index: 1;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
 
-      /* Realistic Sticky Note (Uniform Height & Width, No Animation) */
-      .stickynote-note {
-        position: relative;
-        height: 100%;
-        width: 100%;
-        min-height: 200px;
-        padding: 42px 20px 28px 20px;
-        /* Clears top adhesive strip and bottom curl */
-        box-sizing: border-box;
-        text-align: left;
-        font-family: "Kalam", "Patrick Hand", sans-serif;
-        font-size: 17px;
-        /* Slightly larger so handwritten strokes stay clear */
-        font-weight: 400;
-        line-height: 1.4;
-        /* Prevents tall letters from colliding across lines */
-        letter-spacing: 0.2px;
-        /* Adds breathing room between characters */
-        color: #222222;
-        /* Dark marker ink contrast on yellow */
+/* Force crisp, non-faded marker ink on all inner text */
+.stickynote-note,
+.stickynote-note span,
+.stickynote-note p {
+  color: var(--ink) !important;
+}
 
-        /* Warm yellow & darker top adhesive strip */
-        background: linear-gradient( 180deg, #e8e2ad 0%, #e9e3af 32px, #f3eec1 34px, #f2edbf 100% );
-        /*
-        background: linear-gradient(
-          180deg,
-          #d6cb6d 0%,
-          #d8cd6f 32px,
-          #e5db7d 34px,
-          #e4da7b 100%
-        );
-        */
-        /* Slight bottom-left curve for lifted paper look */
-        border-bottom-left-radius: 35px 12px;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.12);
-        z-index: 1;
-      }
+.stickynote-note strong,
+.stickynote-note b {
+  font-weight: 700;
+  color: #000000 !important;
+}
 
-      /* Optional: Make bold lead-in titles look like thicker marker */
-      .stickynote-note strong,
-      .stickynote-note b {
-        font-weight: 700;
-        color: inherit;
-      }
+/* Deep cast shadow under the lifted bottom-left corner */
+.stickynote-note::before {
+  content: "";
+  position: absolute;
+  bottom: 8px;
+  left: 6px;
+  width: 55%;
+  height: 20px;
+  background: rgba(0, 0, 0, 0.26);
+  transform: rotate(-4deg);
+  filter: blur(5px);
+  z-index: -1;
+}
 
-      /* Deep cast shadow under the lifted bottom-left corner */
-      .stickynote-note::before {
-        content: "";
-        position: absolute;
-        bottom: 8px;
-        left: 6px;
-        width: 55%;
-        height: 20px;
-        background: rgba(0, 0, 0, 0.28);
-        transform: rotate(-4deg);
-        filter: blur(5px);
-        z-index: -1;
-      }
+/* Dynamic curled paper flap matching the note's color */
+.stickynote-note::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 45px;
+  height: 22px;
+  background: linear-gradient(
+    155deg,
+    var(--curl-light) 0%,
+    var(--curl-mid) 55%,
+    var(--curl-dark) 100%
+  );
+  border-top-right-radius: 12px 8px;
+  border-bottom-left-radius: 35px 12px;
+  box-shadow: 2px -2px 4px rgba(0, 0, 0, 0.12);
+  transform: rotate(-3deg);
+  transform-origin: bottom left;
+}
 
-      /* Folded/curled paper flap on the bottom-left */
-      .stickynote-note::after {
-        content: "";
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 45px;
-        height: 22px;
-        background: linear-gradient(
-          155deg,
-          #f2ea9b 0%,
-          #dfd474 55%,
-          #bfb456 100%
-        );
-        border-top-right-radius: 12px 8px;
-        border-bottom-left-radius: 35px 12px;
-        box-shadow: 2px -2px 4px rgba(0, 0, 0, 0.12);
-        transform: rotate(-3deg);
-        transform-origin: bottom left;
-      }
+/* --- NATURAL HAND-PLACED TILTS --- */
+.stickynote-note:nth-child(1) { transform: rotate(-1.2deg); }
+.stickynote-note:nth-child(2) { transform: rotate(0.8deg); }
+.stickynote-note:nth-child(3) { transform: rotate(-0.6deg); }
+.stickynote-note:nth-child(4) { transform: rotate(1.1deg); }
+.stickynote-note:nth-child(5) { transform: rotate(-0.9deg); }
+.stickynote-note:nth-child(6) { transform: rotate(0.7deg); }
+
+/* --- REALISTIC POST-IT COLOR PALETTE --- */
+
+/* Soft Sky Blue (Great for Planning / Governance) */
+.note-blue {
+  --strip: #9ed4f5;
+  --body: #bae3fc;
+  --curl-light: #d1ecfd;
+  --curl-mid: #8cc6eb;
+  --curl-dark: #63a4cf;
+  --ink: #0f2942;
+}
+
+/* Pastel Coral / Pink (Great for Friction / Risks) */
+.note-pink {
+  --strip: #f7a8b8;
+  --body: #ffc2ce;
+  --curl-light: #ffd6de;
+  --curl-mid: #eb94a6;
+  --curl-dark: #c96b7e;
+  --ink: #3b0d16;
+}
+
+/* Mint Green (Great for Architecture / Transformation) */
+.note-green {
+  --strip: #a3e4b7;
+  --body: #bff2cf;
+  --curl-light: #d4f7df;
+  --curl-mid: #8fd4a4;
+  --curl-dark: #63b07b;
+  --ink: #0d331a;
+}
+
+/* Warm Peach / Orange (Great for Technical Debt / Ops) */
+.note-orange {
+  --strip: #fbc28d;
+  --body: #ffd6b0;
+  --curl-light: #ffe3c9;
+  --curl-mid: #ebae75;
+  --curl-dark: #c7864a;
+  --ink: #3b1c04;
+}
+
 
       /* Frameworks WaLK TEND and CAP GPT*/
       .framework-slide {
@@ -870,14 +891,14 @@
               </div>
             </div>
             <div class="stickynote-column-center">
-              <div class="stickynote-note">
+              <div class="stickynote-note note-blue">
                 <strong>Architectural Rigidity:</strong> Tightly coupled legacy
                 platforms that lack the modularity to absorb mergers,
                 acquisitions, or new program launches.
               </div>
             </div>
             <div class="stickynote-column-right">
-              <div class="stickynote-note" style="color: #b91c1c">
+              <div class="stickynote-note note-green" style="color: #b91c1c">
                 <strong>Strategic Governance:</strong> The constant tension
                 between accelerating delivery velocity and enforcing strict
                 security, privacy, and statutory guardrails.
